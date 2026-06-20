@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Nusrat - Portfolio</title>
+
+    <!-- Tailwind CSS with Dark Mode Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+    
+    <!-- Typed.js -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+    <style>
+        * {
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* প্রোফাইল ইমেজ হভার এফেক্ট */
+        .profile-img {
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.05) rotate(-3deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body class="bg-[#f0f2f5] dark:bg-[#1a1a2e] min-h-screen p-4">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="max-w-[900px] mx-auto bg-white dark:bg-[#16213e] border-2 border-[#1a1a2e] dark:border-[#0f3460] px-6 py-3 mb-4 flex justify-between items-center shadow-xl">
+        <a href="index.html" class="text-2xl font-bold text-[#1a1a2e] dark:text-white">
+            Nusrat<span class="text-[#e94560]">.</span>
+        </a>
+        <ul class="flex space-x-8 text-sm font-semibold text-[#1a1a2e] dark:text-gray-300">
+            <li><a href="index.html" class="hover:text-[#e94560] transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-[#e94560] transition">About</a></li>
+            <li><a href="projects.html" class="hover:text-[#e94560] transition">Projects</a></li>
+            <li><a href="contact.html" class="hover:text-[#e94560] transition">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="px-3 py-1.5 rounded-full bg-[#1a1a2e] dark:bg-[#e94560] text-white text-xs font-semibold hover:opacity-80 transition">
+            <span id="theme-icon">🌙</span> <span id="theme-text">Dark</span>
+        </button>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="max-w-[900px] mx-auto bg-white dark:bg-[#16213e] border-2 border-[#1a1a2e] dark:border-[#0f3460] p-6 shadow-xl">
+
+        <!-- Header -->
+        <div class="text-center border-b-2 border-[#1a1a2e] dark:border-[#0f3460] pb-2">
+            <h1 class="text-5xl font-bold text-[#1a1a2e] dark:text-white tracking-wide">Nusrat</h1>
+            <p class="text-sm font-medium text-[#1a1a2e] dark:text-gray-300 tracking-widest mt-1">FRONTEND DEVELOPER</p>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="mt-6 flex justify-between items-start">
+            <div class="w-[65%]">
+                <h2 class="text-4xl font-bold text-[#1a1a2e] dark:text-white">
+                    Hi, I'm <span class="text-[#e94560]">Nusrat Jahan</span>
+                </h2>
+                <div class="text-xl text-[#1a1a2e] dark:text-gray-300 mt-2 font-medium">
+                    I'm a <span id="typed-text" class="text-[#e94560] font-bold"></span>
+                </div>
+                <p class="text-[#1a1a2e] dark:text-gray-300 mt-4 text-sm leading-relaxed">
+                    I design modern and creative websites using HTML, CSS and JavaScript. 
+                    I love creating beautiful UI designs and interactive web experiences.
+                </p>
+                <div class="flex gap-4 mt-5">
+                    <a href="projects.html" class="bg-[#1a1a2e] dark:bg-[#e94560] text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:opacity-80 transition">View Projects</a>
+                    <a href="contact.html" class="border-2 border-[#1a1a2e] dark:border-[#e94560] text-[#1a1a2e] dark:text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-[#1a1a2e] hover:text-white dark:hover:bg-[#e94560] transition">Contact Me</a>
+                </div>
+            </div>
+            
+            <!-- ===== PROFILE IMAGE (পিক যোগ করা) ===== -->
+            <div class="w-[180px] h-[180px] border-2 border-[#1a1a2e] dark:border-[#0f3460] flex justify-center items-center bg-[#f0f2f5] dark:bg-[#1a1a2e] rounded-full overflow-hidden shadow-lg profile-img" data-aos="fade-left">
+                <img 
+                    src="p.jpeg" 
+                    alt="Nusrat Jahan - Profile Picture"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-7xl\'>👩‍💻</span>'"
+                />
+            </div>
+        </div>
+
+        <!-- Bottom Buttons -->
+        <div class="flex justify-center gap-8 mt-8 border-t-2 border-[#1a1a2e] dark:border-[#0f3460] pt-5">
+            <a href="about.html" class="text-center cursor-pointer hover:text-[#e94560] transition text-[#1a1a2e] dark:text-gray-300" data-aos="zoom-in" data-aos-delay="100">
+                <div class="text-2xl mb-1">👤</div>
+                <span class="font-semibold text-sm">About</span>
+            </a>
+            <a href="projects.html" class="text-center cursor-pointer hover:text-[#e94560] transition text-[#1a1a2e] dark:text-gray-300" data-aos="zoom-in" data-aos-delay="200">
+                <div class="text-2xl mb-1">📁</div>
+                <span class="font-semibold text-sm">Project</span>
+            </a>
+            <a href="contact.html" class="text-center cursor-pointer hover:text-[#e94560] transition text-[#1a1a2e] dark:text-gray-300" data-aos="zoom-in" data-aos-delay="300">
+                <div class="text-2xl mb-1">📧</div>
+                <span class="font-semibold text-sm">Contact</span>
+            </a>
+        </div>
+
+        <!-- Projects Preview -->
+        <div class="mt-6 border-t-2 border-[#1a1a2e] dark:border-[#0f3460] pt-5">
+            <h3 class="text-center text-sm font-bold text-[#1a1a2e] dark:text-gray-300 uppercase tracking-wider mb-4" data-aos="fade-up">My Projects</h3>
+            <div class="grid grid-cols-3 gap-4">
+                <div class="bg-[#f0f2f5] dark:bg-[#1a1a2e] border border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-3xl mb-1">🌐</div>
+                    <h4 class="font-bold text-sm text-[#1a1a2e] dark:text-white">Portfolio</h4>
+                    <p class="text-xs text-[#1a1a2e] dark:text-gray-400">HTML, Tailwind, JS</p>
+                    <a href="projects.html" class="text-xs text-[#e94560] font-semibold hover:underline mt-2 inline-block">View All →</a>
+                </div>
+                <div class="bg-[#f0f2f5] dark:bg-[#1a1a2e] border border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-3xl mb-1">🛍️</div>
+                    <h4 class="font-bold text-sm text-[#1a1a2e] dark:text-white">E-Commerce</h4>
+                    <p class="text-xs text-[#1a1a2e] dark:text-gray-400">UI Design</p>
+                    <a href="projects.html" class="text-xs text-[#e94560] font-semibold hover:underline mt-2 inline-block">View All →</a>
+                </div>
+                <div class="bg-[#f0f2f5] dark:bg-[#1a1a2e] border border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-3xl mb-1">📊</div>
+                    <h4 class="font-bold text-sm text-[#1a1a2e] dark:text-white">Dashboard</h4>
+                    <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Admin Panel</p>
+                    <a href="projects.html" class="text-xs text-[#e94560] font-semibold hover:underline mt-2 inline-block">View All →</a>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="projects.html" class="text-sm text-[#1a1a2e] dark:text-gray-300 border border-[#1a1a2e] dark:border-[#0f3460] px-6 py-2 rounded-full hover:bg-[#1a1a2e] hover:text-white dark:hover:bg-[#e94560] transition inline-block">See All Projects →</a>
+            </div>
+        </div>
+
+        <!-- Activate Windows -->
+        <div class="text-center text-xs text-gray-500 dark:text-gray-400 mt-4 border-t border-gray-300 dark:border-gray-700 pt-3">
+            ⚡ Activate Windows <span class="mx-2">•</span> Go to Settings to activate Windows.
+        </div>
+
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50 });
+        
+        // Typing Effect
+        new Typed('#typed-text', {
+            strings: ['Frontend Developer', 'UI/UX Designer', 'React Developer', 'Creative Thinker'],
+            typeSpeed: 100, backSpeed: 50, backDelay: 1000, loop: true
+        });
+        
+        // Dark Mode
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            themeIcon.textContent = '☀️';
+            themeText.textContent = 'Light';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+            }
+        });
+    </script>
+
+</body>
+</html>

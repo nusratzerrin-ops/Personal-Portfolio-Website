@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Contact Us</title>
+
+    <!-- Tailwind CSS with Dark Mode Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+
+    <style>
+        * {
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        /* Dark Mode bg gradient */
+        body {
+            background: linear-gradient(135deg, #bfdbfe, #e9d5ff, #fbcfe8);
+        }
+        .dark body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+        }
+        /* Navbar dark mode */
+        .dark nav {
+            background: rgba(22, 33, 62, 0.9) !important;
+            border-bottom-color: #0f3460 !important;
+        }
+        /* Card dark mode */
+        .dark .card-bg {
+            background: rgba(22, 33, 62, 0.9) !important;
+            border-color: #0f3460 !important;
+        }
+        /* Input dark mode */
+        .dark .input-field {
+            background: rgba(26, 26, 46, 0.9) !important;
+            border-color: #374151 !important;
+            color: #e5e7eb !important;
+        }
+        .dark .input-field:focus {
+            border-color: #a78bfa !important;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3) !important;
+        }
+        .dark .input-field::placeholder {
+            color: #6b7280 !important;
+        }
+        /* Button dark mode */
+        .dark .btn-submit {
+            background: #7c3aed !important;
+        }
+        .dark .btn-submit:hover {
+            background: #6d28d9 !important;
+        }
+        /* Info box dark mode */
+        .dark .info-box {
+            background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+            border-color: #0f3460 !important;
+        }
+        /* Success message dark mode */
+        .dark #successMessage {
+            background: rgba(6, 78, 59, 0.3) !important;
+            border-color: #065f46 !important;
+            color: #34d399 !important;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-r from-blue-200 via-purple-200 to-pink-200 p-6">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="bg-white/60 backdrop-blur-md shadow-md sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <!-- Logo -->
+            <a href="index.html" class="text-2xl font-bold text-purple-900 dark:text-white">
+                Nusrat<span class="text-pink-500 dark:text-[#e94560]">.</span>
+            </a>
+
+            <!-- Menu -->
+            <div class="flex items-center gap-6 text-gray-700 dark:text-gray-300 font-medium">
+                <a href="index.html" class="hover:text-purple-700 dark:hover:text-[#e94560] duration-300">Home</a>
+                <a href="about.html" class="hover:text-purple-700 dark:hover:text-[#e94560] duration-300">About</a>
+                <a href="projects.html" class="hover:text-purple-700 dark:hover:text-[#e94560] duration-300">Project</a>
+                <a href="contact.html" class="text-purple-700 dark:text-[#e94560] font-semibold">Contact</a>
+
+                <!-- Dark/Light Mode Toggle -->
+                <button id="theme-toggle" class="px-3 py-1.5 rounded-full bg-[#1a1a2e] dark:bg-[#e94560] text-white text-xs font-semibold hover:opacity-80 transition ml-2">
+                    <span id="theme-icon">🌙</span> <span id="theme-text">Dark</span>
+                </button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- ===== HEADING ===== -->
+    <h1 class="text-6xl font-extrabold text-center text-blue-900 dark:text-white mb-14 mt-5 drop-shadow-lg">
+        Contact Us
+    </h1>
+
+    <!-- ===== MAIN CONTAINER ===== -->
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+
+        <!-- ===== LEFT SIDE: PROFILE CARD ===== -->
+        <div class="bg-white/80 backdrop-blur-md shadow-2xl rounded-3xl p-10 border border-white card-bg">
+
+            <!-- Profile -->
+            <div class="flex flex-col items-center">
+
+                <!-- Image -->
+                <div class="w-44 h-44 rounded-full overflow-hidden border-4 border-blue-900 dark:border-[#e94560] shadow-xl mb-6">
+                    <img
+                        src="p.jpeg"
+                        alt="Profile Image"
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://ui-avatars.com/api/?name=Nusrat+Jahan&background=7c3aed&color=fff&size=200'"
+                    />
+                </div>
+
+                <!-- Name -->
+                <h2 class="text-4xl font-bold text-blue-900 dark:text-white mb-4">
+                    Nusrat Jahan
+                </h2>
+
+                <!-- Profession -->
+                <p class="text-xl text-gray-700 dark:text-gray-300 mb-8 text-center leading-8">
+                    Frontend Web Designer <br>
+                    HTML • Tailwind CSS • JavaScript
+                </p>
+
+            </div>
+
+            <!-- Info Box -->
+            <div class="bg-gradient-to-r from-blue-100 to-purple-100 dark:from-[#1a1a2e] dark:to-[#16213e] rounded-2xl p-6 shadow-lg border border-blue-200 dark:border-[#0f3460] info-box">
+
+                <h3 class="text-2xl font-bold text-purple-900 dark:text-white mb-5 text-center">
+                    My Information
+                </h3>
+
+                <div class="space-y-4 text-lg text-gray-800 dark:text-gray-300">
+
+                    <p>
+                        📧 Email: nusrat@gmail.com
+                    </p>
+
+                    <p>
+                        📱 Phone: +8801806762687
+                    </p>
+
+                    <p>
+                        📍 Location: Chattogram, Bangladesh
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===== RIGHT SIDE: FORM ===== -->
+        <div class="bg-white/80 backdrop-blur-md shadow-2xl rounded-3xl p-10 border border-white card-bg">
+
+            <!-- User Information -->
+            <h2 class="text-4xl font-bold text-center text-purple-900 dark:text-white mb-10">
+                User Information
+            </h2>
+
+            <!-- Form -->
+            <form onsubmit="showMessage(event)">
+
+                <!-- Name -->
+                <div class="mb-6">
+
+                    <label class="block text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                        Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        class="w-full p-4 rounded-xl border-2 border-gray-300 focus:outline-none focus:border-purple-700 input-field"
+                        required
+                    >
+
+                </div>
+
+                <!-- Email -->
+                <div class="mb-6">
+
+                    <label class="block text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        class="w-full p-4 rounded-xl border-2 border-gray-300 focus:outline-none focus:border-purple-700 input-field"
+                        required
+                    >
+
+                </div>
+
+                <!-- Phone -->
+                <div class="mb-8">
+
+                    <label class="block text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                        class="w-full p-4 rounded-xl border-2 border-gray-300 focus:outline-none focus:border-purple-700 input-field"
+                        required
+                    >
+
+                </div>
+
+                <!-- Button -->
+                <button
+                    type="submit"
+                    class="w-full bg-purple-800 text-white text-xl font-semibold py-4 rounded-xl hover:bg-blue-900 duration-300 shadow-lg btn-submit"
+                >
+                    Send
+                </button>
+
+            </form>
+
+            <!-- Success Message -->
+            <p
+                id="successMessage"
+                class="text-center text-2xl text-green-600 font-bold mt-6"
+            >
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+
+        // ===== FORM SUBMIT =====
+        function showMessage(event) {
+            event.preventDefault();
+            document.getElementById("successMessage").innerHTML = "✅ Message Sent Successfully!";
+        }
+
+        // ===== DARK/LIGHT MODE =====
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+
+        // চেক করুন localStorage-এ থিম আছে কিনা
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            themeIcon.textContent = '☀️';
+            themeText.textContent = 'Light';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+            }
+        });
+
+    </script>
+
+</body>
+</html>

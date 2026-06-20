@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Projects - Nusrat</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+
+    <style>
+        * { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .project-card { animation: fadeIn 0.5s ease-in-out; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+
+<body class="bg-[#f0f2f5] dark:bg-[#1a1a2e] min-h-screen p-4">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="max-w-[1200px] mx-auto bg-white dark:bg-[#16213e] border-2 border-[#1a1a2e] dark:border-[#0f3460] px-6 py-3 mb-4 flex justify-between items-center shadow-xl">
+        <a href="index.html" class="text-2xl font-bold text-[#1a1a2e] dark:text-white">
+            Nusrat<span class="text-[#e94560]">.</span>
+        </a>
+        <ul class="flex space-x-8 text-sm font-semibold text-[#1a1a2e] dark:text-gray-300">
+            <li><a href="index.html" class="hover:text-[#e94560] transition">Home</a></li>
+            <li><a href="about.html" class="hover:text-[#e94560] transition">About</a></li>
+            <li><a href="projects.html" class="text-[#e94560] transition">Projects</a></li>
+            <li><a href="contact.html" class="hover:text-[#e94560] transition">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="px-3 py-1.5 rounded-full bg-[#1a1a2e] dark:bg-[#e94560] text-white text-xs font-semibold hover:opacity-80 transition">
+            <span id="theme-icon">🌙</span> <span id="theme-text">Dark</span>
+        </button>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="max-w-[1200px] mx-auto bg-white dark:bg-[#16213e] border-2 border-[#1a1a2e] dark:border-[#0f3460] p-6 shadow-xl">
+
+        <!-- Header -->
+        <div class="text-center border-b-2 border-[#1a1a2e] dark:border-[#0f3460] pb-4 mb-6">
+            <h1 class="text-4xl font-bold text-[#1a1a2e] dark:text-white">
+                My <span class="text-[#e94560]">Projects</span>
+            </h1>
+            <p class="text-sm text-[#1a1a2e] dark:text-gray-400 mt-1">Some of my recent work</p>
+        </div>
+
+        <!-- ===== FILTER BUTTONS ===== -->
+        <div class="flex justify-center gap-2 mb-6 flex-wrap" data-aos="fade-up">
+            <button class="filter-btn active bg-[#1a1a2e] dark:bg-[#e94560] text-white px-5 py-2 rounded-full text-sm font-semibold hover:opacity-80 transition" data-filter="all">All</button>
+            <button class="filter-btn border border-[#1a1a2e] dark:border-[#e94560] text-[#1a1a2e] dark:text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#1a1a2e] hover:text-white dark:hover:bg-[#e94560] transition" data-filter="web">Web</button>
+            <button class="filter-btn border border-[#1a1a2e] dark:border-[#e94560] text-[#1a1a2e] dark:text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#1a1a2e] hover:text-white dark:hover:bg-[#e94560] transition" data-filter="ui">UI/UX</button>
+            <button class="filter-btn border border-[#1a1a2e] dark:border-[#e94560] text-[#1a1a2e] dark:text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#1a1a2e] hover:text-white dark:hover:bg-[#e94560] transition" data-filter="dashboard">Dashboard</button>
+            <button class="filter-btn border border-[#1a1a2e] dark:border-[#e94560] text-[#1a1a2e] dark:text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#1a1a2e] hover:text-white dark:hover:bg-[#e94560] transition" data-filter="mern">MERN</button>
+            <button class="filter-btn border border-[#1a1a2e] dark:border-[#e94560] text-[#1a1a2e] dark:text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#1a1a2e] hover:text-white dark:hover:bg-[#e94560] transition" data-filter="mobile">Mobile</button>
+            <button class="filter-btn border border-[#1a1a2e] dark:border-[#e94560] text-[#1a1a2e] dark:text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#1a1a2e] hover:text-white dark:hover:bg-[#e94560] transition" data-filter="game">Game</button>
+        </div>
+
+        <!-- ===== PROJECTS GRID (১৫টি প্রোজেক্ট) ===== -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="projectGrid">
+            
+            <!-- ===== 1. Portfolio Website ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="web" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-4xl mb-2">🌐</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Portfolio Website</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Modern personal portfolio</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">HTML</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Tailwind</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">JS</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=portfolio+website+design" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=portfolio+website+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 2. E-Commerce UI ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="ui" data-aos="fade-up" data-aos-delay="150">
+                <div class="text-4xl mb-2">🛍️</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">E-Commerce UI</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Shopping UI with animations</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">React</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Tailwind</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Framer</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=ecommerce+ui+design" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=ecommerce+ui+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 3. Dashboard Design ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="dashboard" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-4xl mb-2">📊</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Dashboard Design</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Admin dashboard with cards</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">React</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Chart.js</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Tailwind</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=admin+dashboard+design" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=dashboard+design+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 4. Task Manager (MERN) ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="mern" data-aos="fade-up" data-aos-delay="250">
+                <div class="text-4xl mb-2">✅</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Task Manager</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Full MERN stack app</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">MongoDB</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Express</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">React</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Node</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=task+manager+mern+stack" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=task+manager+mern+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 5. Blog Platform ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="web" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-4xl mb-2">📝</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Blog Platform</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Blog with markdown support</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Next.js</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">MDX</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Tailwind</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=blog+platform+nextjs" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=blog+platform+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 6. Mobile App UI ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="mobile" data-aos="fade-up" data-aos-delay="350">
+                <div class="text-4xl mb-2">📱</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Mobile App UI</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Fitness app UI design</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Figma</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">React Native</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Expo</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=mobile+app+ui+design" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=mobile+app+ui+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 7. Weather App ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="web" data-aos="fade-up" data-aos-delay="400">
+                <div class="text-4xl mb-2">🌤️</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Weather App</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Real-time weather forecast</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">HTML</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">CSS</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">API</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=weather+app+javascript" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=weather+app+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 8. Social Media Dashboard ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="dashboard" data-aos="fade-up" data-aos-delay="450">
+                <div class="text-4xl mb-2">📈</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Social Media Dashboard</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Analytics dashboard</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">React</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">D3.js</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Tailwind</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=social+media+dashboard+design" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=social+media+dashboard+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 9. Food Delivery App ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="ui" data-aos="fade-up" data-aos-delay="500">
+                <div class="text-4xl mb-2">🍔</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Food Delivery App</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Food ordering UI/UX</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Figma</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Flutter</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Firebase</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=food+delivery+app+ui" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=food+delivery+app+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 10. Chat Application ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="mern" data-aos="fade-up" data-aos-delay="550">
+                <div class="text-4xl mb-2">💬</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Chat Application</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Real-time chat with socket</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Socket.io</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">React</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Node</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=chat+application+mern" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=chat+application+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 11. E-Learning Platform ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="web" data-aos="fade-up" data-aos-delay="600">
+                <div class="text-4xl mb-2">🎓</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">E-Learning Platform</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Online course platform</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Next.js</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Prisma</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Tailwind</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=e+learning+platform+design" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=e+learning+platform+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 12. Portfolio CMS ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="web" data-aos="fade-up" data-aos-delay="650">
+                <div class="text-4xl mb-2">✏️</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Portfolio CMS</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Content management system</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">React</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Sanity</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Tailwind</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=portfolio+cms+design" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=portfolio+cms+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 13. Tic Tac Toe Game ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="game" data-aos="fade-up" data-aos-delay="700">
+                <div class="text-4xl mb-2">🎮</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Tic Tac Toe</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Classic game with AI</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">HTML</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">CSS</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">JS</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=tic+tac+toe+game+javascript" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=tic+tac+toe+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 14. Calculator App ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="web" data-aos="fade-up" data-aos-delay="750">
+                <div class="text-4xl mb-2">🧮</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Calculator App</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Modern calculator design</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">HTML</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">CSS</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">JS</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=calculator+app+javascript" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=calculator+app+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- ===== 15. Netflix Clone ===== -->
+            <div class="project-card bg-[#f0f2f5] dark:bg-[#1a1a2e] border-2 border-[#1a1a2e] dark:border-[#0f3460] rounded-lg p-4 text-center" data-category="ui" data-aos="fade-up" data-aos-delay="800">
+                <div class="text-4xl mb-2">🎬</div>
+                <h3 class="font-bold text-base text-[#1a1a2e] dark:text-white">Netflix Clone</h3>
+                <p class="text-xs text-[#1a1a2e] dark:text-gray-400">Streaming UI clone</p>
+                <div class="flex flex-wrap justify-center gap-1 mt-2">
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">React</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">TMDB API</span>
+                    <span class="text-[10px] bg-[#1a1a2e] dark:bg-[#e94560] text-white px-2 py-0.5 rounded">Tailwind</span>
+                </div>
+                <div class="mt-2 flex justify-center gap-2 text-xs">
+                    <a href="https://www.google.com/search?q=netflix+clone+react" target="_blank" class="text-[#e94560] font-semibold hover:underline">Live →</a>
+                    <a href="https://www.google.com/search?q=netflix+clone+source+code" target="_blank" class="text-[#1a1a2e] dark:text-gray-400 font-semibold hover:underline">GitHub</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== PROJECT COUNT ===== -->
+        <div class="mt-6 border-t-2 border-[#1a1a2e] dark:border-[#0f3460] pt-4 text-center" data-aos="zoom-in">
+            <p class="text-sm text-[#1a1a2e] dark:text-gray-400">
+                Total <span class="font-bold text-[#e94560]">15</span> projects completed 
+                <span class="mx-2">•</span> 
+                <span id="project-count" class="font-bold text-[#e94560]">15</span> showing
+            </p>
+        </div>
+
+        <!-- ===== ACTIVATE WINDOWS ===== -->
+        <div class="text-center text-xs text-gray-500 dark:text-gray-400 mt-4 border-t border-gray-300 dark:border-gray-700 pt-3">
+            ⚡ Activate Windows <span class="mx-2">•</span> Go to Settings to activate Windows.
+        </div>
+
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // Dark Mode
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            themeIcon.textContent = '☀️';
+            themeText.textContent = 'Light';
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+            }
+        });
+
+        // Project Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const projectCount = document.getElementById('project-count');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active', 'bg-[#1a1a2e]', 'dark:bg-[#e94560]', 'text-white');
+                    btn.classList.add('border', 'border-[#1a1a2e]', 'dark:border-[#e94560]', 'text-[#1a1a2e]', 'dark:text-white');
+                });
+                button.classList.add('active', 'bg-[#1a1a2e]', 'dark:bg-[#e94560]', 'text-white');
+                button.classList.remove('border', 'border-[#1a1a2e]', 'dark:border-[#e94560]', 'text-[#1a1a2e]', 'dark:text-white');
+
+                const filter = button.dataset.filter;
+                let count = 0;
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        count++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                projectCount.textContent = count;
+            });
+        });
+
+    </script>
+
+</body>
+</html>
